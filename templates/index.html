@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071522">
+
+    <title>ATHLETIQ AI | Sports Intelligence</title>
+
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">A</div>
+        <div>
+            <h1>ATHLETIQ AI</h1>
+            <small>SPORTS INTELLIGENCE PLATFORM</small>
+        </div>
+    </div>
+    <div class="status">
+        <span class="dot"></span>
+        <span id="serverStatus">Connecting...</span>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div>
+            <p class="eyebrow">MULTI-SPORT PERFORMANCE TECHNOLOGY</p>
+            <h2>Understand movement.<br><span>Improve performance.</span></h2>
+            <p class="intro">
+                Camera-based movement tracking and performance analytics
+                for athletes and coaches.
+            </p>
+        </div>
+        <div class="hero-symbol">ATHLETE<br>INTELLIGENCE</div>
+    </section>
+
+    <section class="dashboard-grid">
+        <div class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / SPORT PROFILE</p>
+                    <h3>Select your sport</h3>
+                </div>
+            </div>
+
+            <label for="sportSelect">Sport</label>
+            <select id="sportSelect"></select>
+
+            <div class="focus-box">
+                <h4>Movement focus</h4>
+                <ul id="sportFocus"></ul>
+            </div>
+
+            <div class="section-heading athlete-heading">
+                <div>
+                    <p class="eyebrow">02 / ATHLETE</p>
+                    <h3>Athlete profile</h3>
+                </div>
+            </div>
+
+            <label for="athleteName">Athlete name</label>
+            <input id="athleteName" maxlength="80" placeholder="Enter athlete name">
+
+            <label for="athleteAge">Age (optional)</label>
+            <input id="athleteAge" type="number" min="5" max="100" placeholder="Age">
+
+            <button id="addAthlete" class="secondary-btn">Save athlete profile</button>
+
+            <label for="athleteSelect">Select saved athlete</label>
+            <select id="athleteSelect">
+                <option value="">No athlete selected</option>
+            </select>
+        </div>
+
+        <div class="panel camera-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">03 / LIVE AI ENGINE</p>
+                    <h3>Movement tracking</h3>
+                </div>
+                <span id="aiStatus" class="tag">AI loading</span>
+            </div>
+
+            <div class="camera-box">
+                <video id="camera" autoplay muted playsinline></video>
+                <canvas id="overlay"></canvas>
+                <div id="cameraMessage">Camera is not running</div>
+            </div>
+
+            <div class="button-row">
+                <button id="startCamera">Start camera</button>
+                <button id="stopCamera" class="secondary-btn">Stop camera</button>
+            </div>
+
+            <p id="cameraStatus" class="small-note">
+                Allow camera access when your browser asks.
+            </p>
+
+            <div class="metrics">
+                <div class="metric">
+                    <small>FRAMES ANALYSED</small>
+                    <strong id="frameCount">0</strong>
+                </div>
+                <div class="metric">
+                    <small>LEFT ELBOW</small>
+                    <strong id="leftElbow">--</strong>
+                </div>
+                <div class="metric">
+                    <small>RIGHT ELBOW</small>
+                    <strong id="rightElbow">--</strong>
+                </div>
+                <div class="metric">
+                    <small>LEFT KNEE</small>
+                    <strong id="leftKnee">--</strong>
+                </div>
+                <div class="metric">
+                    <small>RIGHT KNEE</small>
+                    <strong id="rightKnee">--</strong>
+                </div>
+            </div>
+
+            <button id="saveSession" class="save-btn" disabled>
+                Save analysis session
+            </button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">04 / PERFORMANCE RECORDS</p>
+                <h3>Recent sessions</h3>
+            </div>
+            <button id="refreshSessions" class="secondary-btn">Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Athlete</th>
+                        <th>Sport</th>
+                        <th>Duration</th>
+                        <th>Frames</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="sessionTable">
+                    <tr><td colspan="6">No sessions recorded yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="disclaimer">
+        <strong>AI analysis notice</strong>
+        <p>
+            Joint angles are basic camera-based measurements, not a medical
+            assessment, coaching certification or proof of athletic ability.
+            Results can vary with camera position, lighting and visibility.
+            Use a qualified coach for technique decisions.
+        </p>
+    </section>
+</main>
+
+<footer>
+    ATHLETIQ AI · MULTI-SPORT INTELLIGENCE · VERSION 1.0
+</footer>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

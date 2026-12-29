@@ -1,0 +1,11 @@
+{
+  "name": "ATHLETIQ AI Sports Intelligence",
+  "short_name": "ATHLETIQ AI",
+  "description": "Multi-sport movement tracking and performance analytics",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071522",
+  "theme_color": "#071522",
+  "orientation": "any"
+}
